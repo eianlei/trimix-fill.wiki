@@ -14,9 +14,9 @@ Use this application at your own risk, the author provides no guarantees about t
 # Usage
 Run the "trimix-fill-3.py" module and a GUI window will open.
 
-[main window](https://drive.google.com/open?id=0B4pBqXok4L45S2p4YUJ2S3V6cG8)
+![mainwin](https://github.com/eianlei/trimix-fill/blob/master/doc/trimix-fill-main-window.JPG)
 
-Then fill the input values. Default values are provided and unless they need changing, there is no need to edit them
+Then fill the input values. Default values are provided and unless they need changing, there is no need to edit them.
 
 
 
