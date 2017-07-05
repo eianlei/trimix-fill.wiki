@@ -4,10 +4,10 @@
 It is intended for certified [Trimix](https://en.wikipedia.org/wiki/Trimix_(breathing_gas)) gas blenders, who [blend gases](https://en.wikipedia.org/wiki/Gas_blending_for_scuba_diving) for [technical scuba diving](https://en.wikipedia.org/wiki/Technical_diving).
 It calculates trimix gas blending for 3 different fill methods:
 1. [PARTIAL PRESSURE BLENDING](https://en.wikipedia.org/wiki/Gas_blending#Partial_pressure_blending), where pure Helium and pure Oxygen are decanted from storage tanks to scuba tank separately and the scuba tank is then topped with air from a compressor. 
-1. Nitrox Continuous Flow Mixing (CFM), where pure Helium is decanted from storage tank, and the scuba tank is then topped with Nitrox from a CFM capable compressor system (Oxygen mixed to compressor input).
+1. Nitrox [Continuous Flow Mixing (CFM)](https://en.wikipedia.org/wiki/Gas_blending#Additive), where pure Helium is decanted from storage tank, and the scuba tank is then topped with Nitrox from a CFM capable compressor system (Oxygen mixed to compressor input).
 1. Trimix Continuous Flow Mixing (CFM), where Helium and Oxygen are mixed to the compressor input.
 
-It works also for Nitrox fills, if setting Helium values to zero.
+It works also for [Nitrox](https://en.wikipedia.org/wiki/Nitrox) fills, if setting Helium values to zero.
 
 The idea is that you enter the pressure and gas mix in your scuba tank currently, and then the wanted targets. The application calculates how the fill must be done to achieve your target. If the desired mix cannot be made, then the application will tell that too.
 
@@ -79,11 +79,16 @@ The script has been tested on
 * Linux, Red Hat 6.8,  with Python 3.6.1 and Tk version 8.5.7
 * It probably also works on MAC, but I have not tested this.
 
+## Install Python
+Latest Python version can be downloaded for free from [www.python.org](https://www.python.org/downloads/)
+
+Python is available for Windows, Linux/UNIX, Mac OS X.
+
 ## Python 2 not supported
 Script is written for Python 3 and will not work as such in older Python versions.
 
 ## Tk 8.5
-Tkinter is Python's de-facto standard GUI (Graphical User Interface) package.
+[Tkinter](https://wiki.python.org/moin/TkInter) is Python's de-facto standard GUI (Graphical User Interface) package.
 This script uses the "new" Tk themed widget set introduced at 8.5 release. Will not work with older versions of Tk.
 
 Note that tkinter package is included with usual Python distributions, so it should work out of the box.
