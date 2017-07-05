@@ -1,28 +1,90 @@
 # Introduction
 "trimix-fill-3.py" is a Python-3 script using tkinter (v 8.5 or higher) as the GUI framework.
 
-It is intended for certified Trimix gas blenders, who blend gases for technical scuba diving.
+It is intended for certified [Trimix](https://en.wikipedia.org/wiki/Trimix_(breathing_gas)) gas blenders, who [blend gases](https://en.wikipedia.org/wiki/Gas_blending_for_scuba_diving) for [technical scuba diving](https://en.wikipedia.org/wiki/Technical_diving).
 It calculates trimix gas blending for 3 different fill methods:
-1. PARTIAL PRESSURE BLENDING, where pure Helium and pure Oxygen are decanted from storage tanks to scuba tank separately and the scuba tank is then topped with air from a compressor. 
+1. [PARTIAL PRESSURE BLENDING](https://en.wikipedia.org/wiki/Gas_blending#Partial_pressure_blending), where pure Helium and pure Oxygen are decanted from storage tanks to scuba tank separately and the scuba tank is then topped with air from a compressor. 
 1. Nitrox Continuous Flow Mixing (CFM), where pure Helium is decanted from storage tank, and the scuba tank is then topped with Nitrox from a CFM capable compressor system (Oxygen mixed to compressor input).
 1. Trimix Continuous Flow Mixing (CFM), where Helium and Oxygen are mixed to the compressor input.
 
 It works also for Nitrox fills, if setting Helium values to zero.
+
+The idea is that you enter the pressure and gas mix in your scuba tank currently, and then the wanted targets. The application calculates how the fill must be done to achieve your target. If the desired mix cannot be made, then the application will tell that too.
+
 # Disclaimer
 Use this application at your own risk, the author provides no guarantees about the correctness of the application, and assumes no liability for the use of it for any purpose!
 
+* In no event should you consider blending breathing gases without proper training!
+* In no event should you consider scuba diving with mixed gases without proper training!
+
 # Usage
-Run the "trimix-fill-3.py" module and a GUI window will open.
+* Run the "trimix-fill-3.py" module and a GUI window will open.
 
 ![mainwin](https://github.com/eianlei/trimix-fill/blob/master/doc/trimix-fill-main-window.JPG)
 
-Then fill the input values. Default values are provided and unless they need changing, there is no need to edit them.
+* Then fill the input values. 
+    * see details below
+    * Default values are provided and unless they need changing, there is no need to edit them.
+* Select with the radio buttons, which of the fill methods you want to use.
+* optionally click checkbox "no He filled & ignore He target", see details below
+* press "Calculate" to get the Result to bottom of the window
+* pressing Enter is same as pressing "Calculate"
+* "PRINT" button does currently nothing
+* The output result is automatically copied to system clipboard as text, and can be pasted to other applications
 
+## The input fields are:
+| entry label | Description | default |
+| --- | --- | --- |
+| current tank pressure (bar) | Tank pressure in bars | 0 = empty |
+| current tank Oxygen (%) | Oxygen percentage in the tank now | 21% = air |
+| current tank Helium (%) | Oxygen percentage in the tank now | 35% (for TMX21/25) |
+| wanted end pressure (bar) | Planned tank pressure after the fill is completed | 200 bar |
+| wanted Oxygen (%) | Planned Oxygen percentage after the fill  | 21% = air |
+| wanted Helium (%) | Planned Helium percentage after the fill  | 35% (for TMX21/25)  |
+| tank size (liters) | used for calculating fill cost | 24 (twin 12 liter) |
+| cost of Oxygen (€/m^3) | per cubic meter = 1000 liters in Euros  | 4.15 |
+| cost of Helium (€/m^3) | per cubic meter = 1000 liters in Euros  | 25 |
+| cost of compressor fill (€) | one time charge per compressor run | 5 |
 
+## checkbox "no He filled & ignore He target"
+Optionally click checkbox "no He filled & ignore He target", if you are not filling more Helium and do not care what Helium content will be after the fill. This is useful when having some left over Helium in tank but not bleeding it out.
+
+## input value limits
+Input values are sanity checked for reasonable limits
+* Percentages must be between 0 to 100
+* Oxygen (%) + Helium (%) must be < 100%
+* Tank pressure must be >= 0 and <= 300 bar
+
+## CFM fill limits
+* CFM input Oxygen (%) must not exceed 36%, because compressor may explode
+* CFM input Helium (%) must not exceed 35%, because compressor may over heat
+* CFM input Oxygen (%) can not be below 21%, because air
+
+# Unit system
+* Metric and EU units, Imperial units not supported
+* decimal separator is dot "." not comma ","
+* Currently only bar can be used as pressure unit, PSI not supported
+* Gas mixes as percentages
+* Tank size in liters (cu-ft not supported)
+
+# Gas laws used for calculation
+The calculation formulas are based on the [ideal gas law](https://en.wikipedia.org/wiki/Ideal_gas_law).
+There are more accurate models such as the [Van der Waals equation](https://en.wikipedia.org/wiki/Van_der_Waals_equation).
+
+Adiabatic heating and cooling due to compression and decompression of gases is not taken into account. 
 
 # Supported platforms
 The script has been tested on
 * Windows 7 system with Python 3.6.1 and Tk version 8.6.6
-* Linux 
-It probably also works on MAC, but I have not tested this.
+* Linux, Red Hat 6.8,  with Python 3.6.1 and Tk version 8.5.7
+* It probably also works on MAC, but I have not tested this.
+
+## Python 2 not supported
+Script is written for Python 3 and will not work as such in older Python versions.
+
+## Tk 8.5
+Tkinter is Python's de-facto standard GUI (Graphical User Interface) package.
+This script uses the "new" Tk themed widget set introduced at 8.5 release. Will not work with older versions of Tk.
+
+Note that tkinter package is included with usual Python distributions, so it should work out of the box.
 
