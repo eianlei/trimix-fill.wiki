@@ -7,9 +7,14 @@ It works also for Nitrox fills.
 Use this application at your own risk, the author provides no guarantees about the correctness of the application, and assumes no liability for the use of it for any purpose!
 
 # Usage
-## Supported platforms
+Start the module and a GUI window will open.
+
+Then fill in
+
+
+# Supported platforms
 The script has been tested on
 * Windows 7 system with Python 3.6.1 and Tk version 8.6.6
 * Linux 
 
-# Requirements
+
