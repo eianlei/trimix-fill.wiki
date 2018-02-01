@@ -1,6 +1,7 @@
-# Introduction
+# TMX_GUI Introduction
 "trimix-fill" project is an application for doing Trimix fill calculation.
-It is implemented in Python-3 using tkinter (v 8.5 or higher) as the GUI framework.
+There are graphical user interface and command line versions, and a reusable calculation module. 
+TMX_GUI is implemented in Python-3 using tkinter (v 8.5 or higher) as the GUI framework.
 
 It is intended for certified [Trimix](https://en.wikipedia.org/wiki/Trimix_(breathing_gas)) gas blenders, who [blend gases](https://en.wikipedia.org/wiki/Gas_blending_for_scuba_diving) for [technical scuba diving](https://en.wikipedia.org/wiki/Technical_diving).
 It calculates trimix gas blending for 3 different fill methods:
@@ -79,9 +80,11 @@ Adiabatic heating and cooling due to compression and decompression of gases is n
 
 # Supported platforms
 The script has been tested on
-* Windows 7 system with Python 3.6.1 and Tk version 8.6.6
+* Windows 7 with Python 3.6.1 and Tk version 8.6.6
+** probably also Win 8 and 10, but have not tested this
 * Linux, Red Hat 6.8,  with Python 3.6.1 and Tk version 8.5.7
 * It probably also works on MAC, but I have not tested this.
+* Will not run on Android as such. But an Android app might be there in the future...
 
 ## Install Python
 Latest Python version can be downloaded for free from [www.python.org](https://www.python.org/downloads/)
