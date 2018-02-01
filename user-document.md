@@ -1,5 +1,6 @@
 # Introduction
-"trimix-fill-3.py" is a Python-3 script using tkinter (v 8.5 or higher) as the GUI framework.
+"trimix-fill" project is an application for doing Trimix fill calculation.
+It is implemented in Python-3 using tkinter (v 8.5 or higher) as the GUI framework.
 
 It is intended for certified [Trimix](https://en.wikipedia.org/wiki/Trimix_(breathing_gas)) gas blenders, who [blend gases](https://en.wikipedia.org/wiki/Gas_blending_for_scuba_diving) for [technical scuba diving](https://en.wikipedia.org/wiki/Technical_diving).
 It calculates trimix gas blending for 3 different fill methods:
@@ -17,8 +18,11 @@ Use this application at your own risk, the author provides no guarantees about t
 * In no event should you consider blending breathing gases without proper training!
 * In no event should you consider scuba diving with mixed gases without proper training!
 
-# Usage
-* Run the "trimix-fill-3.py" module and a GUI window will open.
+# Command line version
+Command line version is work in progress. Coming soon :-)
+
+# Usage of the GUI version
+* Run the "tmx_gui.py" module and a GUI window will open.
 
 ![mainwin](https://github.com/eianlei/trimix-fill/blob/master/doc/trimix-fill-main-window.JPG)
 
