@@ -1,9 +1,14 @@
 # TMX_GUI Introduction
-"trimix-fill" project is an application for doing Trimix fill calculation.
-There are graphical user interface and command line versions, and a reusable calculation module. 
-TMX_GUI is implemented in Python-3 using tkinter (v 8.5 or higher) as the GUI framework.
+"trimix-fill" project is for developing a Python-3 application for doing Trimix fill calculations.
+There are two versions:
+* GUI version tmx_gui.py
+* command line version tmx_c.py
 
-It is intended for certified [Trimix](https://en.wikipedia.org/wiki/Trimix_(breathing_gas)) gas blenders, who [blend gases](https://en.wikipedia.org/wiki/Gas_blending_for_scuba_diving) for [technical scuba diving](https://en.wikipedia.org/wiki/Technical_diving).
+Both of these are using the same python module tmx_calc.py, which does the actual calculation and also produces text strings for human readable output.
+"tmx_gui.py" is implemented in Python-3 using tkinter (v 8.5 or higher) as the GUI framework and works on any desktop platform where you can run tkinter. 
+"tmx_c.py" uses argparse for parsing input arguments and works on many desktop platforms.
+
+The application is intended for certified [Trimix](https://en.wikipedia.org/wiki/Trimix_(breathing_gas)) gas blenders, who [blend gases](https://en.wikipedia.org/wiki/Gas_blending_for_scuba_diving) for [technical scuba diving](https://en.wikipedia.org/wiki/Technical_diving).
 It calculates trimix gas blending for 3 different fill methods:
 1. [PARTIAL PRESSURE BLENDING](https://en.wikipedia.org/wiki/Gas_blending#Partial_pressure_blending), where pure Helium and pure Oxygen are decanted from storage tanks to scuba tank separately and the scuba tank is then topped with air from a compressor. 
 1. Nitrox [Continuous Flow Mixing (CFM)](https://en.wikipedia.org/wiki/Gas_blending#Additive), where pure Helium is decanted from storage tank, and the scuba tank is then topped with Nitrox from a CFM capable compressor system (Oxygen mixed to compressor input).
@@ -11,13 +16,14 @@ It calculates trimix gas blending for 3 different fill methods:
 
 It works also for [Nitrox](https://en.wikipedia.org/wiki/Nitrox) fills, if setting Helium values to zero.
 
-The idea is that you enter the pressure and gas mix in your scuba tank currently, and then the wanted targets. The application calculates how the fill must be done to achieve your target. If the desired mix cannot be made, then the application will tell that too.
+The idea is that you enter to the application the pressure and gas mix that you have in your scuba tank currently, and then your wanted target mix. The application calculates how the fill must be done to achieve your target. If the desired mix cannot be made, then the application will tell that too.
 
 # Disclaimer
 Use this application at your own risk, the author provides no guarantees about the correctness of the application, and assumes no liability for the use of it for any purpose!
 
 * In no event should you consider blending breathing gases without proper training!
 * In no event should you consider scuba diving with mixed gases without proper training!
+* Ignoring these warnings can cause your **death** or **serious and permanent injuries**!
 
 # Command line version
 * Run the "tmx_c.py" with proper arguments on Linux terminal or Windows Command window
@@ -51,6 +57,7 @@ Use this application at your own risk, the author provides no guarantees about t
 # Usage of the GUI version
 * Run the "tmx_gui.py" module and a GUI window will open.
 
+
 ![mainwin](https://github.com/eianlei/trimix-fill/blob/master/doc/trimix-fill-main-window.JPG)
 
 * Then fill the input values. 
@@ -60,7 +67,7 @@ Use this application at your own risk, the author provides no guarantees about t
 * optionally click checkbox "no He filled & ignore He target", see details below
 * press "Calculate" to get the Result to bottom of the window
 * pressing Enter is same as pressing "Calculate"
-* "PRINT" button does currently nothing
+* "HELP" button does currently nothing
 * The output result is automatically copied to system clipboard as text, and can be pasted to other applications
 
 ## The input fields are:
