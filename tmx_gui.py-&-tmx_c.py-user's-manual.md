@@ -1,4 +1,4 @@
-# TMX_GUI Introduction
+# "trimix-fill" project introduction
 "trimix-fill" project is for developing a Python-3 application for doing Trimix fill calculations.
 There are two versions:
 * GUI version tmx_gui.py
@@ -57,18 +57,18 @@ Use this application at your own risk, the author provides no guarantees about t
 # Usage of the GUI version
 * Run the "tmx_gui.py" module and a GUI window will open.
 
-
-![mainwin](https://github.com/eianlei/trimix-fill/blob/master/doc/trimix-fill-main-window.JPG)
+![mainwin](https://github.com/eianlei/trimix-fill/blob/master/tmx_gui-snap.JPG)
 
 * Then fill the input values. 
     * see details below
     * Default values are provided and unless they need changing, there is no need to edit them.
 * Select with the radio buttons, which of the fill methods you want to use.
 * optionally click checkbox "no He filled & ignore He target", see details below
-* press "Calculate" to get the Result to bottom of the window
+* press "Calculate" to get the Result to the scrollable text widget at bottom of the window
 * pressing Enter is same as pressing "Calculate"
 * "HELP" button does currently nothing
 * The output result is automatically copied to system clipboard as text, and can be pasted to other applications
+* if there is an error, then an error dialog will pop up, and you need to click OK to continue
 
 ## The input fields are:
 | entry label | Description | default |
@@ -97,6 +97,11 @@ Input values are sanity checked for reasonable limits
 * CFM input Oxygen (%) must not exceed 36%, because compressor may explode
 * CFM input Helium (%) must not exceed 35%, because compressor may over heat
 * CFM input Oxygen (%) can not be below 21%, because air
+
+## output window
+All output goes to a scrollable text window, which is actually editable. 
+You can try lot of different mixes and all the results will be available in the text widget.
+You can even edit the text to make your own notes, and the copy the text via system clipboard to other applications. 
 
 # Unit system
 * Metric and EU units, Imperial units not supported
