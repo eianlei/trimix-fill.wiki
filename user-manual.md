@@ -39,7 +39,7 @@ _Note that the screenshot shown may not be from the latest version!_
     * see details below
     * Default values are provided and unless they need changing, there is no need to edit them.
 * Select with the radio buttons, which of the fill methods you want to use.
-* optionally click checkbox "no He target" or "no O2 target", see details below
+* optionally click checkbox "no He target" ~~or "no O2 target"~~, see details below
 * press "Calculate" to get the Result to the scrollable text widget at bottom of the window
 * pressing Enter is same as pressing "Calculate"
 * "HELP" button launches this wiki page in web browser
@@ -55,6 +55,7 @@ _Note that the screenshot shown may not be from the latest version!_
 | wanted end pressure (bar) | Planned tank pressure after the fill is completed | 200 bar |
 | wanted Oxygen (%) | Planned Oxygen percentage after the fill  | 21% = air |
 | wanted Helium (%) | Planned Helium percentage after the fill  | 35% (for TMX21/25)  |
+| ppO2 for MOD (ATA) | Oxygen Partial Pressure limit for MOD | 1.4 bar, usual for bottom gas |
 | tank size (liters) | used for calculating fill cost | 24 (twin 12 liter) |
 | cost of Oxygen (€/m^3) | per cubic meter = 1000 liters in Euros  | 4.15 |
 | cost of Helium (€/m^3) | per cubic meter = 1000 liters in Euros  | 25 |
@@ -65,11 +66,10 @@ Optionally click checkbox "no He target", if you are not filling more Helium and
 
 You can also select fill method air or Nitrox to achieve the same result and selecting those will automatically set this checkbox on.
 
-## checkbox "no O2 target"
-Optionally click checkbox "no O2 target", if you do not want to enforce a target o2% value.
-This is useful when the previous mix has O2% <> 21%, and you are filling air and would not know what the resulting O2% would be. The app will then just calculate what kind of mix you will get. 
+## no O2 target
+Select fill method air to see what kind of mix you get if topping with plain air.
 
-You can also select fill method air to achieve the same result and selecting air will automatically set this checkbox on.
+This is useful when the previous mix has O2% <> 21%, and you are filling air and would not know what the resulting O2% would be. The app will then just calculate what kind of mix you will get. 
 
 ## input value limits
 Input values are sanity checked for reasonable limits
@@ -81,6 +81,12 @@ Input values are sanity checked for reasonable limits
 * CFM input Oxygen (%) must not exceed 36%, because compressor may explode
 * CFM input Helium (%) must not exceed 35%, because compressor may over heat
 * CFM input Oxygen (%) can not be below 21%, because air
+
+## MOD 
+Maximum operating depth is calculated in meters for the mix at ppO2 you specify.
+Enter ppO2 in bar (ATA).
+See [wikipedia] (https://en.wikipedia.org/wiki/Maximum_operating_depth)
+
 
 ## output window
 All output goes to a scrollable text window, which is actually editable. 
