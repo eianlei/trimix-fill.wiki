@@ -9,14 +9,17 @@ Both of these are using the same python module tmx_calc.py, which does the actua
 "tmx_c.py" uses argparse for parsing input arguments and works on many desktop platforms.
 
 The application is intended for certified [Trimix](https://en.wikipedia.org/wiki/Trimix_(breathing_gas)) gas blenders, who [blend gases](https://en.wikipedia.org/wiki/Gas_blending_for_scuba_diving) for [technical scuba diving](https://en.wikipedia.org/wiki/Technical_diving).
-It calculates trimix gas blending for 3 different fill methods:
+It calculates trimix gas blending for 3 +2 different fill methods, 3 technical gas fill methods, and 2 rec-type fills:
 1. [PARTIAL PRESSURE BLENDING](https://en.wikipedia.org/wiki/Gas_blending#Partial_pressure_blending), where pure Helium and pure Oxygen are decanted from storage tanks to scuba tank separately and the scuba tank is then topped with air from a compressor. 
 1. Nitrox [Continuous Flow Mixing (CFM)](https://en.wikipedia.org/wiki/Gas_blending#Additive), where pure Helium is decanted from storage tank, and the scuba tank is then topped with Nitrox from a CFM capable compressor system (Oxygen mixed to compressor input).
 1. Trimix Continuous Flow Mixing (CFM), where Helium and Oxygen are mixed to the compressor input.
 
-It works also for [Nitrox](https://en.wikipedia.org/wiki/Nitrox) fills, if setting Helium values to zero.
+1. Plain air filling. Included here for the cases when you want to see what mix you get when there are remains of a technical gas mix and only air fill is available.
+1. Plain Nitrox CFM filling
 
-The idea is that you enter to the application the pressure and gas mix that you have in your scuba tank currently, and then your wanted target mix. The application calculates how the fill must be done to achieve your target. If the desired mix cannot be made, then the application will tell that too.
+It works also for [Nitrox](https://en.wikipedia.org/wiki/Nitrox) fills, if setting Helium values to zero, or selecting the plain Nitrox fill method.
+
+The idea is that you enter to the application the pressure and gas mix that you have in your scuba tank currently, and then set your wanted target mix. The application calculates how the fill must be done to achieve your target. If the desired mix cannot be made, then the application will tell that too. You can also set Helium and/or Oxygen targets off and see what mix you get if topping with plain air or Nitrox.
 
 # Disclaimer
 Use this application at your own risk, the author provides no guarantees about the correctness of the application, and assumes no liability for the use of it for any purpose!
@@ -27,15 +30,16 @@ Use this application at your own risk, the author provides no guarantees about t
 
 
 # Usage of the GUI version
-* Run the "tmx_gui.py" module and a GUI window will open.
+Run the "tmx_gui.py" module and a GUI window will open.
 
+_Note that the screenshot shown may not be from the latest version!_
 ![mainwin](https://github.com/eianlei/trimix-fill/blob/master/tmx_gui-snap.JPG)
 
 * Then fill the input values. 
     * see details below
     * Default values are provided and unless they need changing, there is no need to edit them.
 * Select with the radio buttons, which of the fill methods you want to use.
-* optionally click checkbox "no He filled & ignore He target", see details below
+* optionally click checkbox "no He target" or "no O2 target", see details below
 * press "Calculate" to get the Result to the scrollable text widget at bottom of the window
 * pressing Enter is same as pressing "Calculate"
 * "HELP" button launches this wiki page in web browser
@@ -56,8 +60,16 @@ Use this application at your own risk, the author provides no guarantees about t
 | cost of Helium (€/m^3) | per cubic meter = 1000 liters in Euros  | 25 |
 | cost of compressor fill (€) | one time charge per compressor run | 5 |
 
-## checkbox "no He filled & ignore He target"
-Optionally click checkbox "no He filled & ignore He target", if you are not filling more Helium and do not care what Helium content will be after the fill. This is useful when having some left over Helium in tank but not bleeding it out.
+## checkbox "no He target"
+Optionally click checkbox "no He target", if you are not filling more Helium and do not care what Helium content will be after the fill. This is useful when having some left over Helium in tank but not bleeding it out, and you want to find out what mix you would get. 
+
+You can also select fill method air or Nitrox to achieve the same result and selecting those will automatically set this checkbox on.
+
+## checkbox "no O2 target"
+Optionally click checkbox "no O2 target", if you do not want to enforce a target o2% value.
+This is useful when the previous mix has O2% <> 21%, and you are filling air and would not know what the resulting O2% would be. The app will then just calculate what kind of mix you will get. 
+
+You can also select fill method air to achieve the same result and selecting air will automatically set this checkbox on.
 
 ## input value limits
 Input values are sanity checked for reasonable limits
@@ -80,29 +92,31 @@ You can even edit the text to make your own notes, and the copy the text via sys
 * python tmx_c.py -h prints out the usage
 
 ``` 
-> usage: tmx_c.py [-h] [-m {pp,cfm,tmx}] [-sb START_BAR] [-eb END_BAR]
->                 [-so START_O2] [-sh START_HE] [-eo END_O2] [-eh END_HE] [-i]
->                 [-c] [-l LITERS] [-co O2_EUR] [-ch HE_EUR] [-cf FILL_EUR] [-v]
-> calculates trimix blending for 3 different fill methods and optionally the
-> cost of filling
-> optional arguments:
->   -h, --help       show this help message and exit
->   -m {pp,cfm,tmx}  fill method (default: tmx)
->   -sb START_BAR    start bar (default: 0)
->   -eb END_BAR      end bar (default: 200)
->   -so START_O2     start O2 pct (default: 21)
->   -sh START_HE     start He pct (default: 35)
->   -eo END_O2       end O2 pct (default: 21)
->   -eh END_HE       end He pct (default: 35)
->   -i               ignore helium target and no He filled
->   -c               calculate also cost, use args l, co, ch, cf
->   -l LITERS        tank volume in liters (default: 24)
->   -co O2_EUR       oxygen cost eur/cu-m (default: 4)
->   -ch HE_EUR       helium cost eur/cu-m (default: 25)
->   -cf FILL_EUR     fill cost air in eur (default: 5)
->   -v               verbose output with all input/output data
-> use at your own risk!
+usage: tmx_c.py [-h] [-m {pp,cfm,tmx}] [-sb START_BAR] [-eb END_BAR]
+                [-so START_O2] [-sh START_HE] [-eo END_O2] [-eh END_HE] [-i]
+                [-c] [-l LITERS] [-co O2_EUR] [-ch HE_EUR] [-cf FILL_EUR] [-v]
+calculates trimix blending for 3 different fill methods and optionally the
+cost of filling
+optional arguments:
+  -h, --help       show this help message and exit
+  -m {pp,cfm,tmx}  fill method (default: tmx)
+  -sb START_BAR    start bar (default: 0)
+  -eb END_BAR      end bar (default: 200)
+  -so START_O2     start O2 pct (default: 21)
+  -sh START_HE     start He pct (default: 35)
+  -eo END_O2       end O2 pct (default: 21)
+  -eh END_HE       end He pct (default: 35)
+  -i               ignore helium target and no He filled
+  -c               calculate also cost, use args l, co, ch, cf
+  -l LITERS        tank volume in liters (default: 24)
+  -co O2_EUR       oxygen cost eur/cu-m (default: 4)
+  -ch HE_EUR       helium cost eur/cu-m (default: 25)
+  -cf FILL_EUR     fill cost air in eur (default: 5)
+  -v               verbose output with all input/output data
+use at your own risk!
 ``` 
+
+**Note:** -m options {air, nx} not implemented yet on command line, only at GUI!
 
 # Unit system
 * Metric and EU units, Imperial units not supported
