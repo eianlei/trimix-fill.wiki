@@ -15,19 +15,25 @@ You should see the following window popping up:
 Maximum operating depth is calculated in meters for the mix at ppO2 you specify. 
 * Enter O2% in percentage
 * Enter ppO2 in bar (ATA). 
+* you can use the combobox widget to quickly select O2% for some common gases
+* EXIT button exits the application, so does closing the window
 
 ## error checking
 The spinboxes do not allow you to enter any insane values. The limits are:
 * O2% = [12% to 100%], increments of 1 %
 * ppO2 = [1.0 to 2.0], increments of 0.1
-* you can use the combobox widget to quickly select O2% for some common gases
-* EXIT button exits the application, so does closing the window
+
 
 # dependencies
 * The GUI uses [PyQt5](https://pypi.python.org/pypi/PyQt5) widgets. 
 * calculation depends on tmx_calc.py
 
 PyQt5 is not included in Default Python installation and yuo will need to install is using pip.
+
+## Install Pyqt5
+* Windows: python -m pip install pyqt5
+* Linux: $ sudo pip3 install pyqt5
+
 
 # other variants
 There are also variants based on tkinter, see: [mod_gui_tk.py](https://github.com/eianlei/trimix-fill/wiki/mod_gui_tk.py-user-manual).
