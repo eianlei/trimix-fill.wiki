@@ -1,5 +1,6 @@
 Welcome to the trimix-fill wiki!
 
 User manuals:
-* https://github.com/eianlei/trimix-fill/wiki/tmx_gui.py-user-manual
-* https://github.com/eianlei/trimix-fill/wiki/tmx_c.py-user-manual
+* [tmx_gui.py-user-manual](https://github.com/eianlei/trimix-fill/wiki/tmx_gui.py-user-manual)
+* [tmx_c.py-user-manual](https://github.com/eianlei/trimix-fill/wiki/tmx_c.py-user-manual)
+* [mod_gui_tk.py-user-manual](https://github.com/eianlei/trimix-fill/wiki/mod_gui_tk.py-user-manual)
